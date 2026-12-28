@@ -64,7 +64,3 @@ The application brings together multiple AI-powered features, including multilin
 
 This project aims to bridge the gap between understanding programming logic and implementing it through code. By combining Artificial Intelligence, voice recognition, and visual flowchart generation, it creates a smarter and more interactive programming experience. It helps users learn, visualize, generate, and improve programming solutions in one unified platform.
 
-
-<p align="center">
-  Made with ❤️ using Artificial Intelligence.
-</p>
