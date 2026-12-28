@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}{% include "side.html" %}
+<div class="title"><span class="icon">{{ {"flowchart":"⛶","code":"</>","voice-code":"🎙","voice-flowchart":"〰"}[mode] }}</span><div><h1>{{ tool[0] }}</h1><p>{{ tool[1] }}</p></div></div><div class="card" id="tool" data-mode="{{ mode }}">
+{% if mode=="code" %}<button class="tab on" data-mode="code">Generate Code</button> <button class="tab dark" data-mode="fix">Fix Error</button>{% endif %}
+{% if mode=="voice-code" %}<button class="tab" data-mode="voice-code">Text Input</button> <button class="tab dark" data-mode="voice-code" data-mic>🎙 Voice Input</button>{% endif %}
+{% if mode=="voice-flowchart" %}<button id="mic" class="bigmic" type="button">🎙</button><p class="center">Click to speak</p>{% endif %}
+<textarea id="input" rows="6" placeholder="e.g. Find the sum of two numbers"></textarea>
+{% if mode=="code" %}<label>Upload a flowchart image (PNG, JPG, WEBP)<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label><img id="preview" hidden alt="Uploaded flowchart">{% endif %}
+<div class="bar">{% if tool[2] %}<select id="speech"><option value="en-IN">English</option><option value="ta-IN">Tamil</option></select>{% endif %}<select id="lang" {{ "hidden" if tool[2] }}><option>Python</option><option>Java</option><option>C</option><option>C++</option><option>JavaScript</option></select>
+{% if mode!="voice-flowchart" %}<button id="mic" type="button" class="dark">🎙 Speak</button>{% endif %}<button id="run">✦ Generate</button></div></div>
+<p id="status" role="status"></p><div class="card"><div class="bar"><b>Output</b><button id="copy">Copy</button><button id="save">Download</button>{% if not tool[2] %}<button id="explain">Explain</button><button id="tochart">To flowchart</button>{% endif %}</div>
+<details {{ "" if tool[2] else "open" }}><summary>{{ "Edit flowchart source" if tool[2] else "Result" }}</summary><textarea id="output" rows="10" aria-label="Result"></textarea></details><pre id="note"></pre>
+<div id="exports" class="bar"><button id="draw">Redraw</button><button data-x="svg">SVG</button><button data-x="png">PNG</button><button data-x="pdf">PDF</button></div><div id="diagram"></div></div>{% endblock %}
+{% block js %}<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script><script src="/static/js/tool.js?v=4"></script>{% endblock %}

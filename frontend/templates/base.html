@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf" content="{{ csrf_token() }}"><title>&lt;/&gt;</title>
+<link rel="stylesheet" href="/static/css/style.css?v=4"></head><body class="{% block cls %}{% endblock %}">
+{% block top %}<header><a href="/dashboard">&lt;/&gt;</a><div><button id="theme" type="button" aria-label="Light or dark theme"></button> {% if me %}<a class="avatar" href="/profile">{{ me.name[:2]|upper }}</a>{% endif %}</div></header>{% endblock %}
+<main>{% if request.path in ["/dashboard", "/profile"] %}{% for m in get_flashed_messages() %}<p role="alert">{{ m }}</p>{% endfor %}{% endif %}{% block body %}{% endblock %}</main>
+<script src="/static/js/app.js?v=4"></script>{% block js %}{% endblock %}</body></html>
