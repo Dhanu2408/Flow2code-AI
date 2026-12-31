@@ -17,6 +17,12 @@ app.config.update(
     SESSION_COOKIE_SECURE=bool(os.getenv("RENDER")))
 db = SQLAlchemy(app)
 CSRFProtect(app)
+from flask_wtf.csrf import CSRFError
+
+@app.errorhandler(CSRFError)
+def expired(error):
+    flash("Page expired. Please try again.")
+    return redirect("/register" if request.path == "/register" else "/")
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
